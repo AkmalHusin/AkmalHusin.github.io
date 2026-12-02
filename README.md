@@ -17,6 +17,6 @@ A static portfolio inspired by a spacious, single-page design. No build or API k
 - Detailed case studies, project PDF and a simple résumé page.
 - Reduced-motion support and accessible chart descriptions.
 
-The homepage uses an AH monogram. Replace its hero-emblem block if you later want to add a portrait. Skills are described through concrete work rather than unsupported percentage scores.
+The homepage has a compact text introduction and a Professional Summary and Goals section. A rotating highlight panel covers all three projects, with pause and manual controls. Skills are described through concrete work rather than percentage scores.
 
 Edit index.html for homepage content, journey.css for the design, and journey.js for interactions. Supporting pages preserve the existing project and résumé content.

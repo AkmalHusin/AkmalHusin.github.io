@@ -22,3 +22,24 @@
   let pending=false;addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{updateScroll();pending=false})}},{passive:true});updateScroll();
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.section-title,.mini-card,.skill-card,.journey-project,.timeline-card,.contact-layout').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)})}
 })();
+
+// Project highlight rotation. Pause on hover, keyboard focus, hidden tab, or reduced motion.
+(() => {
+ const carousel=document.querySelector('.project-spotlight');if(!carousel)return;
+ const slides=[...carousel.querySelectorAll('.spotlight-slide')];
+ const dots=[...carousel.querySelectorAll('[data-spotlight-index]')];
+ const pause=carousel.querySelector('[data-spotlight-pause]');
+ const status=carousel.querySelector('[data-spotlight-status]');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let current=0,paused=motion.matches,hovering=false,focused=false,timer;
+ function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.hidden=i!==current);dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===current)));status.textContent=`Project ${current+1} of ${slides.length}`}
+ function sync(){clearInterval(timer);pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Start project rotation':'Pause project rotation');if(!paused&&!hovering&&!focused&&!document.hidden)timer=setInterval(()=>show(current+1),9000)}
+ carousel.querySelector('[data-spotlight-prev]').addEventListener('click',()=>{show(current-1);sync()});
+ carousel.querySelector('[data-spotlight-next]').addEventListener('click',()=>{show(current+1);sync()});
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);sync()}));
+ pause.addEventListener('click',()=>{paused=!paused;sync()});
+ carousel.addEventListener('mouseenter',()=>{hovering=true;sync()});carousel.addEventListener('mouseleave',()=>{hovering=false;sync()});
+ carousel.addEventListener('focusin',()=>{focused=true;sync()});carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){focused=false;sync()}});
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',e=>{if(e.matches)paused=true;sync()});
+ show(0);sync();
+})();
