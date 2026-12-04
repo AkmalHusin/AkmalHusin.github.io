@@ -1,5 +1,5 @@
 # Akmal Husin Portfolio
 
-Upload the extracted files to your GitHub Pages repository root. Preserve the documents folder.
+Upload the extracted contents to the root of your GitHub Pages repository. Preserve the assets and documents folders.
 
-Blue is the fixed accent; light/dark mode is available. Certifications and training appear under About me, with lightweight inline SVG icons.
+Royal-blue AH favicon uses versioned filenames to refresh the browser tab icon.
